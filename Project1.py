@@ -1,11 +1,10 @@
-import random
 class account():
-    def __init__(self,ac_holder_name,ac_number,ac_balance,ac_type):
+    def __init__(self,ac_holder_name,ac_number,ac_balance,ac_type,ac_pin):
         self.ac_holder_name = ac_holder_name
         self.ac_number = ac_number
-        self.ac_pin = random.randint(1000,9999)
+        self.ac_pin = ac_pin
         self.ac_balance = ac_balance
-        self.ac_type = random.choice(['savings','current'])
+        self.ac_type = ac_type
 
     def display_account_details(self):
         if self.pin(self.ac_pin, self.ac_type):
@@ -81,9 +80,19 @@ for i in range(1000,9999):
     ac_holder_name = input("Enter account holder name: ")
     ac_number = input("Enter account number: ")
     ac_balance = float(input("Enter initial balance: "))
-    account1 = account(ac_holder_name, ac_number, ac_balance, None)
+    ac_pin = int(input("Enter your pin: "))
+    ac_type = input("Enter account type (savings/current): ").lower()
+    account1 = account(ac_holder_name, ac_number, ac_balance, ac_type, ac_pin)
     print(f"Account created successfully! Your account pin is: {account1.ac_pin}")
-    choice = input("Do you want to change pin or transfer money or deposit money or withdraw money or display balance ").lower()
+    choice = input("Do you want to perform any operations? ").lower()
+    if choice == 'yes':
+        print("Available operations:")
+        print("1. Change pin")
+        print("2. Transfer money")
+        print("3. Deposit money")
+        print("4. Withdraw money")
+        print("5. Display balance")
+        choice = input("Enter your choice: ").lower()   
     set_methods = {
         'change pin': account1.change_pin,
         'transfer money': account1.transfer,

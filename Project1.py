@@ -75,3 +75,26 @@ class account():
                 print("Insufficient funds for this transfer.")
         else:
             print("Transfer failed due to incorrect pin or account type.")
+
+
+for i in range(1000,9999):
+    ac_holder_name = input("Enter account holder name: ")
+    ac_number = input("Enter account number: ")
+    ac_balance = float(input("Enter initial balance: "))
+    account1 = account(ac_holder_name, ac_number, ac_balance, None)
+    print(f"Account created successfully! Your account pin is: {account1.ac_pin}")
+    choice = input("Do you want to change pin or transfer money or deposit money or withdraw money or display balance ").lower()
+    set_methods = {
+        'change pin': account1.change_pin,
+        'transfer money': account1.transfer,
+        'deposit money': account1.deposit,
+        'withdraw money': account1.withdraw,
+        'display balance': account1.display_balance
+    }
+    if choice in set_methods:
+        set_methods[choice]()
+    else:
+        print("Invalid choice. Please select a valid option.")
+        break
+
+    

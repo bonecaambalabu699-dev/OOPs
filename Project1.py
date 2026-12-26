@@ -76,7 +76,7 @@ class account():
             print("Transfer failed due to incorrect pin or account type.")
 
 
-for i in range(1000,9999):
+for i in range(1,1000):
     ac_holder_name = input("Enter account holder name: ")
     ac_number = input("Enter account number: ")
     ac_balance = float(input("Enter initial balance: "))
